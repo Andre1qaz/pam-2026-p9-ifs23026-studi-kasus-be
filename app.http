@@ -1,0 +1,52 @@
+@baseurl = http://127.0.0.1:5000
+
+### Index
+GET {{baseurl}}/
+
+### Login
+POST {{baseurl}}/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "sepatu2026" }
+
+### Me
+GET {{baseurl}}/auth/me
+
+### Logout
+POST {{baseurl}}/auth/logout
+
+### Katalog semua sepatu
+GET {{baseurl}}/shoes?page=1&per_page=10
+
+### Filter by kategori
+GET {{baseurl}}/shoes?category=running
+
+### Search sepatu
+GET {{baseurl}}/shoes?search=nike
+
+### Detail sepatu
+GET {{baseurl}}/shoes/1
+
+### Chat dengan AI
+POST {{baseurl}}/chat
+Content-Type: application/json
+
+{
+  "session_id": "user-andre-001",
+  "message": "Rekomendasikan sepatu lari terbaik di bawah 2 juta"
+}
+
+### Chat lanjutan
+POST {{baseurl}}/chat
+Content-Type: application/json
+
+{
+  "session_id": "user-andre-001",
+  "message": "Bagaimana perbandingan Nike Air Max 270 dan Adidas Ultraboost?"
+}
+
+### Riwayat percakapan
+GET {{baseurl}}/chat/history/user-andre-001
+
+### Hapus riwayat
+DELETE {{baseurl}}/chat/history/user-andre-001
